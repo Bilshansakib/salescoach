@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalesCoach — Conversation Analyzer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,500&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <!-- ══ NAV ══════════════════════════════ -->
+  <nav class="nav">
+    <a class="nav__logo" href="#">
+      <span class="nav__logo-mark">
+        <!-- Trending-up icon -->
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <polyline points="1,11 5,7 9,9 15,3" />
+          <polyline points="10,3 15,3 15,8" />
+        </svg>
+      </span>
+      SalesCoach
+    </a>
+    <span class="nav__badge">AI Powered</span>
+  </nav>
+
+  <!-- ══ HERO ══════════════════════════════ -->
+  <section class="hero">
+    <div class="hero__eyebrow">
+      <span class="hero__pulse"></span>
+      Conversation Analyzer
+    </div>
+    <h1 class="hero__heading">
+      Turn lost deals<br>
+      <em>into wins</em>
+    </h1>
+    <p class="hero__sub">
+      Paste any client conversation and get an instant breakdown —
+      plus the exact message to send next.
+    </p>
+    <div class="hero__stats">
+      <div class="stat">
+        <div class="stat__num">5 sec</div>
+        <div class="stat__label">Analysis time</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">100%</div>
+        <div class="stat__label">Actionable</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num">Any</div>
+        <div class="stat__label">Platform</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MAIN ══════════════════════════════ -->
+  <main class="main">
+
+    <!-- API Key (uncomment to show) -->
+    <!--
+    <div class="api-section">
+      <div class="api-section__title">
+        🔑 Anthropic API Key
+        <span class="api-status api-status--missing" id="apiStatus">Not set</span>
+      </div>
+      <p class="api-section__sub">
+        Enter your key from <strong>console.anthropic.com</strong>.
+        Stored in session memory only.
+      </p>
+      <div class="api-section__row">
+        <input type="password" id="apiKey" placeholder="sk-ant-api03-…" autocomplete="off" />
+        <button onclick="UI.saveKey()">Save Key</button>
+      </div>
+    </div>
+    -->
+
+    <!-- Composer -->
+    <div class="composer">
+      <div class="composer__body">
+        <div class="composer__label">
+          <span class="composer__label-chip">💬</span>
+          Client conversation
+        </div>
+        <textarea
+          id="convo"
+          class="composer__textarea"
+          placeholder="Paste your full conversation here — include all messages, yours and theirs.&#10;&#10;The more detail you include, the better the analysis."
+        ></textarea>
+      </div>
+      <div class="composer__divider"></div>
+      <div class="composer__footer">
+
+        <div class="select-wrap">
+          <select id="stage" class="select-pill" aria-label="Conversation stage">
+            <option value="Opening / First contact">Opening</option>
+            <option value="Discovery / Understanding needs">Discovery</option>
+            <option value="Proposal sent">Proposal sent</option>
+            <option value="Follow-up / No response" selected>Follow-up</option>
+            <option value="Negotiation / Price objection">Negotiation</option>
+            <option value="Closing">Closing</option>
+          </select>
+        </div>
+
+        <div class="select-wrap">
+          <select id="platform" class="select-pill" aria-label="Platform">
+            <option value="Fiverr">Fiverr</option>
+            <option value="Upwork">Upwork</option>
+            <option value="Email">Email</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button class="btn-analyze" id="analyzeBtn" onclick="UI.analyze()">
+          Analyze
+          <span class="btn-analyze__icon">↗</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Hint strip -->
+    <div class="hint">
+      <span class="hint__icon">💡</span>
+      <span>
+        <strong>How it works:</strong> Add your API key in the code, paste any
+        conversation, choose the stage and platform, then click Analyze.
+        Results appear below within seconds.
+      </span>
+    </div>
+
+    <!-- Output (populated by renderer.js) -->
+    <div id="output"></div>
+
+  </main>
+
+  <!-- ══ FOOTER ════════════════════════════ -->
+  <footer class="footer">
+    Built for freelancers on Fiverr &amp; Upwork
+    &nbsp;·&nbsp;
+    Powered by <a href="https://anthropic.com" target="_blank" rel="noopener">Claude AI</a>
+  </footer>
+
+  <!-- Scripts (order matters: api → renderer → ui) -->
+  <script src="js/api.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+
+  <!-- Inline bootstrap: wire up API key from your environment -->
+  <script>
+    // ── SET YOUR API KEY HERE ────────────────────────────────────────────
+    // Option A: hardcode during local dev (never commit to public repos)
+    //   UI._key = 'sk-ant-api03-...';
+    //
+    // Option B: prompt on load
+    // window.addEventListener('DOMContentLoaded', () => {
+    //   const k = prompt('Enter your Anthropic API key:');
+    //   if (k) { document.getElementById('apiKey').value = k; UI.saveKey(); }
+    // });
+    // ────────────────────────────────────────────────────────────────────
+  </script>
+
+</body>
+</html>

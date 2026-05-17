@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════
+   tokens.css — Design tokens & reset
+   ═══════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Palette */
+  --ink:        #0a0a0a;
+  --ink-2:      #2d2d2d;
+  --ink-3:      #6b6b6b;
+  --ink-4:      #adadad;
+
+  --bg:         #f5f4f0;
+  --surface:    #ffffff;
+  --surface-2:  #f9f8f5;
+  --surface-3:  #efede6;
+
+  --border:     rgba(0,0,0,0.06);
+  --border-2:   rgba(0,0,0,0.10);
+  --border-3:   rgba(0,0,0,0.16);
+
+  /* Semantic colours */
+  --red:        #c93535;
+  --red-bg:     #fff1f0;
+  --green:      #1f9147;
+  --green-bg:   #f0faf4;
+  --blue:       #1e6fd4;
+  --blue-bg:    #eef5ff;
+  --amber:      #c47c08;
+  --amber-bg:   #fffbee;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Radii */
+  --r-xs:   6px;
+  --r-sm:   10px;
+  --r-md:   16px;
+  --r-lg:   22px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 10px 36px rgba(0,0,0,0.07);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08), 0 20px 60px rgba(0,0,0,0.10);
+
+  /* Transitions */
+  --t-fast:  0.12s ease;
+  --t-base:  0.20s ease;
+  --t-slow:  0.35s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
